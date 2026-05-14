@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Timer</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #4facfe, #00f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      width: 300px;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    #display {
+      font-size: 48px;
+      margin: 20px 0;
+      color: #2c3e50;
+    }
+
+    input {
+      padding: 10px;
+      width: 80%;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .start { background: #2ecc71; color: white; }
+    .pause { background: #f39c12; color: white; }
+    .reset { background: #e74c3c; color: white; }
+
+    button:hover {
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>⏳ Digital Timer</h1>
+
+  <input type="number" id="minutes" placeholder="Menit">
+  <input type="number" id="seconds" placeholder="Detik">
+
+  <div id="display">00:00</div>
+
+  <button class="start" onclick="startTimer()">Start</button>
+  <button class="pause" onclick="pauseTimer()">Pause</button>
+  <button class="reset" onclick="resetTimer()">Reset</button>
+</div>
+
+<script>
+  let timer;
+  let totalSeconds = 0;
+
+  function updateDisplay() {
+    let m = Math.floor(totalSeconds / 60);
+    let s = totalSeconds % 60;
+
+    document.getElementById("display").innerText =
+      String(m).padStart(2, '0') + ":" +
+      String(s).padStart(2, '0');
+  }
+
+  function startTimer() {
+    let min = parseInt(document.getElementById("minutes").value) || 0;
+    let sec = parseInt(document.getElementById("seconds").value) || 0;
+
+    totalSeconds = min * 60 + sec;
+
+    if (totalSeconds <= 0) {
+      alert("Masukkan waktu yang valid!");
+      return;
+    }
+
+    clearInterval(timer);
+
+    timer = setInterval(() => {
+      totalSeconds--;
+      updateDisplay();
+
+      if (totalSeconds <= 0) {
+        clearInterval(timer);
+        alert("⏰ Waktu Habis!");
+      }
+    }, 1000);
+
+    updateDisplay();
+  }
+
+  function pauseTimer() {
+    clearInterval(timer);
+  }
+
+  function resetTimer() {
+    clearInterval(timer);
+    totalSeconds = 0;
+    updateDisplay();
+    document.getElementById("minutes").value = "";
+    document.getElementById("seconds").value = "";
+  }
+</script>
+
+</body>
+</html>
